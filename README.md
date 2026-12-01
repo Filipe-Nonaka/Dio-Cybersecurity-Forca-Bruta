@@ -17,12 +17,12 @@ Documentação do projeto prático desenvolvido para o curso de **Cybersecurity 
 
 ---
 
-## Sobre o Desafio
+##  1. Sobre o Desafio
 O objetivo deste laboratório foi aplicar conceitos práticos de testes de intrusão utilizando um ambiente isolado (controlado). Foram simulados cenários de **força bruta** e **password spraying** contra diferentes serviços, utilizando o **Kali Linux** como estação de ataques e o **Metasploitable 2** como alvo vulnerável.
 
 ---
 
-## Arquitetura e Configuração do Ambiente
+## 2. Arquitetura e Configuração do Ambiente
 O laboratório foi configurado no **VirtualBox** utilizando uma rede interna (*Host-Only*), garantindo total isolamento e segurança.
 
 *   **Atacante:** Kali Linux (IP: `192.168.56.x`)
@@ -35,9 +35,9 @@ O laboratório foi configurado no **VirtualBox** utilizando uma rede interna (*H
 
 ---
 
-##  Simulação de Ataques (Passo a Passo)
+## 3. Simulação de Ataques (Passo a Passo)
 
-### 1. Força Bruta em FTP
+### 3.1 Força Bruta em FTP
 O serviço de FTP (`vsftpd 2.3.4`) foi testado para verificar a robustez das credenciais de acesso padrão.
 
 *   **Comando utilizado:**
