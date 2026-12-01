@@ -27,7 +27,7 @@ O laboratório foi configurado no **VirtualBox** utilizando uma rede interna (*H
 
 *   **Atacante:** Kali Linux (IP: `192.168.56.x`)
 *   **Alvo:** Metasploitable 2 (IP: `192.168.56.y`)
-*      **Ferramentas Utilizadas:**
+*      Ferramentas Utilizadas:
     *   `Medusa` (Automação de testes de autenticação rápida em múltiplos protocolos como FTP e SMB).
     *   `Nmap` (Descoberta de hosts e enumeração de serviços na rede).
     *   `DVWA` (Damn Vulnerable Web Application - ambiente controlado para testes web).
