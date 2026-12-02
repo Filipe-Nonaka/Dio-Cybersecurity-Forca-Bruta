@@ -52,8 +52,13 @@ O ataque em força bruta em FTP começou com um comando de scan para encontrar a
 
 <img width="1100" height="315" alt="image" src="https://github.com/user-attachments/assets/0a37e0ea-c286-487f-9eba-e3f42d31bc0a" />
 
+Após a descoberta da porta 21 FTP (`vsftpd 2.3.4`) foi realizado o comando que inicia a conexão de rede usando o FTP (File Transfer Protocol) o comando utilizado foi: 
 
-O serviço de FTP (`vsftpd 2.3.4`) foi testado para verificar a robustez das credenciais de acesso padrão.
+```ftp 192.168.56.103```
+
+<img width="349" height="187" alt="image" src="https://github.com/user-attachments/assets/f7480f79-571f-4fba-8c8e-bcb5ffaf5d77" />
+
+O comando necessita saber o nome do usuário e a sua senha que foram msfadmin para ambos já que foi utilizado o metaexploit 2.
 
 *   **Comando utilizado:**
 ```bash
