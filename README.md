@@ -25,9 +25,9 @@ O objetivo deste laboratório foi aplicar conceitos práticos de testes de intru
 ## 2. Arquitetura e Configuração do Ambiente
 O laboratório foi configurado no **VirtualBox** utilizando uma rede interna (*Host-Only*), garantindo total isolamento e segurança.
 
-*   **Atacante:** Kali Linux (IP: `192.168.56.x`)
-*   **Alvo:** Metasploitable 2 (IP: `192.168.56.y`)
-*     **Ferramentas Utilizadas:**
+*   **Atacante:** Kali Linux (IP: `192.168.56.102`)
+*   **Alvo:** Metasploitable 2 (IP: `192.168.56.103`)
+* **Ferramentas Utilizadas:**
     *   `Medusa` (Automação de testes de autenticação rápida em múltiplos protocolos como FTP e SMB).
     *   `Nmap` (Descoberta de hosts e enumeração de serviços na rede).
     *   `DVWA` (Damn Vulnerable Web Application - ambiente controlado para testes web).
@@ -36,9 +36,23 @@ O laboratório foi configurado no **VirtualBox** utilizando uma rede interna (*H
 
 ---
 
-## 3. Simulação de Ataques (Passo a Passo)
+## 3. Simulação de Ataques 
 
 ### 3.1 Força Bruta em FTP
+Primeiramente foi realizado um comando para verificar a conexão entre as máquinas virtuais no Host-Only por intermédio do comando:
+
+```ping -c 3 192.168.56.103```
+
+<img width="530" height="170" alt="image" src="https://github.com/user-attachments/assets/f506eedb-024f-45b9-82e3-f2e3cc899490" />
+
+
+O ataque em força bruta em FTP começou com um comando de scan para encontrar as portas abertar e analisar se a porta FTP está disponível. Foi utilizado o Nmap para realizar a análise, através do seguinte comando:
+
+```nmap -sV -p 21,22,80,445,139 192.168.56.103```
+
+<img width="1100" height="315" alt="image" src="https://github.com/user-attachments/assets/0a37e0ea-c286-487f-9eba-e3f42d31bc0a" />
+
+
 O serviço de FTP (`vsftpd 2.3.4`) foi testado para verificar a robustez das credenciais de acesso padrão.
 
 *   **Comando utilizado:**
