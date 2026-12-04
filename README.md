@@ -1,5 +1,5 @@
 # Dio-Cybersecurity-Brute-Force
-## Laboratório de Testes de Intrusão: Força Bruta e Mitigação (DIO)
+## Laboratório de Testes de Intrusão: Brute Force e Mitigação (DIO)
 
 Documentação do projeto prático desenvolvido para o curso de **Cybersecurity do Zero à Prática** (Santander / DIO), focado em simulação de ataques de força bruta, análise de vulnerabilidades e recomendações de segurança.
 
@@ -38,7 +38,7 @@ O laboratório foi configurado no **VirtualBox** utilizando uma rede interna (*H
 
 ## 3. Simulação de Ataques 
 
-### 3.1 Força Bruta em FTP
+### 3.1 Brute Force em FTP
 Primeiramente foi realizado um comando para verificar a conexão entre as máquinas virtuais no Host-Only por intermédio do comando:
 
 ```ping -c 3 192.168.56.103```
@@ -50,13 +50,16 @@ Explicação do comando parâmetro a parâmetro:
 
 <img width="530" height="170" alt="image" src="https://github.com/user-attachments/assets/f506eedb-024f-45b9-82e3-f2e3cc899490" />
 
+---
+O ataque em força bruta em FTP (File Transfer Protocol) iniciou-se com um comando de scan com a ferramenta ```Nmap``` para encontrar as portas abertas e analisar se a porta FTP está disponível. 
 
-O ataque em força bruta em FTP (File Transfer Protocol) começou com um comando de scan com a ferramenta ```Nmap``` para encontrar as portas abertar e analisar se a porta FTP está disponível. Foi utilizado o Nmap para realizar a análise, através do seguinte comando:
+Foi utilizado o Nmap para realizar a análise, através do seguinte comando:
 
 ```nmap -sV -p 21,22,80,445,139 192.168.56.103```
 
 Detalhamento do comando:
-nmap: Ferramenta de varredura de rede e auditoria de segurança utilizada para descobrir hosts e serviços ativos.
+ 
+ * **nmap**: Ferramenta de varredura de rede e auditoria de segurança utilizada para descobrir hosts e serviços ativos.
  * **-sV**: Habilita a detecção de versão (Service Version), indicando ao Nmap que ele deve interagir com as portas abertas para descobrir quais softwares e versões exatas estão rodando em cada uma delas.
  * **-p 21,22,80,445,139**: Especifica uma lista exata de portas a serem escaneadas, economizando tempo ao ignorar as outras milhares de portas padrão:
    * **Porta 21**: FTP (File Transfer Protocol).
@@ -67,31 +70,68 @@ nmap: Ferramenta de varredura de rede e auditoria de segurança utilizada para d
 
 <img width="1100" height="315" alt="image" src="https://github.com/user-attachments/assets/0a37e0ea-c286-487f-9eba-e3f42d31bc0a" />
 
+---
 Depois da descoberta de que a porta 21 FTP está disponível iremos realizar um ataque de brute force com a ferramenta ```Medusa```.
 Iniciamos criando dois arquivos ```.txt``` que serão as worldlists para o exploit. 
+
 O comando utlizado para a criação das wordlists foram os seguintes:
 
-<img width="524" height="149" alt="image" src="https://github.com/user-attachments/assets/bb297271-e0ee-44e9-935a-4dad18b0b975" />
+<img width="652" height="126" alt="image" src="https://github.com/user-attachments/assets/892b9244-9d7c-4d24-83a4-2f49b6e1a5e5" />
 
+
+Descrição do comando ```echo -e "user\nmsfadmin\nadmin\nroot" > user.txt``` :
+   * **echo**: Utilitário de linha de comando utilizado para exibir uma linha de texto ou string na saída padrão (terminal).
+   * **-e**: Habilita a interpretação de caracteres de escape (barras invertidas) dentro da string de texto.
+   * **"user\nmsfadmin\nadmin\nroot"**: A sequência de texto que será escrita. O caractere especial \n representa uma quebra de linha (newline), fazendo com que cada palavra fique posicionada em uma linha separada.
+   * **>**: Operador de redirecionamento de saída. Em vez de exibir o texto na tela, ele direciona o resultado para um arquivo (criando o arquivo caso ele não exista, ou sobrescrevendo o conteúdo caso já exista).
+  * **user.txt**: Nome do arquivo de texto onde a lista de possíveis nomes de usuários será salva.
+     
+Resultado gerado dentro do arquivo **user.txt**:
+
+<img width="643" height="206" alt="image" src="https://github.com/user-attachments/assets/742ebf12-2070-422f-8d92-41eed88ab64d" />
+
+Descrição do comando ```echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt ```
+   * **echo**: Utilitário de linha de comando utilizado para exibir uma linha de texto ou string na saída padrão (terminal).
+   * **-e**: Habilita a interpretação de caracteres de escape (barras invertidas) dentro da string de texto.
+   * **"123456\npassword\nqwerty\nmsfadmin"**: A sequência de texto que será escrita. O caractere especial \n representa uma quebra de linha (newline), fazendo com que cada palavra fique posicionada em uma linha separada.
+   * **>**: Operador de redirecionamento de saída. Em vez de exibir o texto na tela, ele direciona o resultado para um arquivo (criando o arquivo caso ele não exista, ou sobrescrevendo o conteúdo caso já exista).
+  * **pass.txt**: Nome do arquivo de texto onde a lista de possíveis senhas de usuários será salva.
+    
+Resultado gerado dentro do arquivo **pass.txt**:
+
+<img width="648" height="213" alt="image" src="https://github.com/user-attachments/assets/a29759ba-4370-4144-8dfe-1e0de007c1dd" />
+
+---
 Agora com a ferramenta medusa se descobrirá o usuário e sua senha. O comando utilizado foi o seguinte:
 
 ```medusa -h 192.168.56.103 -U user.txt -P pass.txt -M ftp -t 5```
 
 Explicação do comando parâmetro por parâmetro:
- * **-h**: representa o host/IP no qual será o alvo vulnerável na porta 21 FTP. 
- * **-U**: é o arquivo com nomes de usuário possíveis, comumente de worldlis.
- * **-P**: é o arquivo com as possíveis senhas utilizadas. 
- * **-M**: define o módulo (ou protocolo) que será o alvo do ataque de brute force.
- * **-t**: significa a quantidade de threads paralelas, irá fazer o medusa testar 5 combinações de login ao mesmo tempo.
+    * medusa: Ferramenta rápida de força bruta paralela para autenticação em rede (network login cracker).
+    * -h: Define o host de destino (o endereço IP ou domínio que será testado).
+   -U: Especifica o arquivo de texto contendo a lista de nomes de usuários (wordlist).
+-P: Especifica o arquivo de texto contendo a lista de senhas (wordlist).
+-M: Define o módulo ou serviço de rede que será alvo do teste (por exemplo: ftp, ssh, http, smb, entre outros).
+-t: Define o número de threads paralelas (tarefas simultâneas) executadas ao mesmo tempo para acelerar o processo.
+
+<img width="1287" height="373" alt="image" src="https://github.com/user-attachments/assets/c1cfb569-3382-4bf6-ae9f-12fac20580ed" />
+
+O retorno ```2026-12-03 18:42:34 ACCOUNT FOUND: [ftp] Host: 192.168.56.103 User: msfadmin Password: msfadmin [SUCCESS]``` demonstra o usuário e a sua respectiva senha corretamente. 
 
 
-
-
-Após a descoberta da porta 21 FTP (`vsftpd 2.3.4`) foi realizado o comando que inicia a conexão de rede usando o FTP (File Transfer Protocol) o comando utilizado foi: 
+Após a descoberta da porta 21 FTP (`vsftpd 2.3.4`) e o ataque de brute force para encotrar o usuário **msfadmin** e sua senha **msfadmin** foi realizado o comando que inicia a conexão de rede usando o FTP (File Transfer Protocol) o comando utilizado foi: 
 
 ```ftp 192.168.56.103```
 
-<img width="349" height="187" alt="image" src="https://github.com/user-attachments/assets/f7480f79-571f-4fba-8c8e-bcb5ffaf5d77" />
+Detalhamento do comando:
+   * **ftp**: Inicia o cliente interativo de transferência de arquivos (File Transfer Protocol).
+   * **192.168.56.103**: O endereço IP do servidor remoto ao qual você deseja se conectar.
+Assim que o comando for executado, o servidor normalmente responderá solicitando as credenciais de login anteriormente encontradas.
+
+<img width="430" height="237" alt="image" src="https://github.com/user-attachments/assets/aeaab5e7-1561-46c4-897f-71c1e7f17540" />
+
+
+
 
 *   **Comando utilizado:**
 ```bash
