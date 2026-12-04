@@ -72,7 +72,7 @@ Detalhamento do comando:
 
 ---
 Depois da descoberta de que a porta 21 FTP está disponível iremos realizar um ataque de brute force com a ferramenta ```Medusa```.
-Iniciamos criando dois arquivos ```.txt``` que serão as worldlists para o exploit. 
+Iniciamos criando dois arquivos ```.txt``` que serão as wordlists para o exploit. 
 
 O comando utlizado para a criação das wordlists foram os seguintes:
 
@@ -107,12 +107,12 @@ Agora com a ferramenta medusa se descobrirá o usuário e sua senha. O comando u
 ```medusa -h 192.168.56.103 -U user.txt -P pass.txt -M ftp -t 5```
 
 Explicação do comando parâmetro por parâmetro:
-    * medusa: Ferramenta rápida de força bruta paralela para autenticação em rede (network login cracker).
-    * -h: Define o host de destino (o endereço IP ou domínio que será testado).
-   -U: Especifica o arquivo de texto contendo a lista de nomes de usuários (wordlist).
--P: Especifica o arquivo de texto contendo a lista de senhas (wordlist).
--M: Define o módulo ou serviço de rede que será alvo do teste (por exemplo: ftp, ssh, http, smb, entre outros).
--t: Define o número de threads paralelas (tarefas simultâneas) executadas ao mesmo tempo para acelerar o processo.
+   * **medusa**: Ferramenta rápida de força bruta paralela para autenticação em rede (network login cracker).
+   * **-h**: Define o host de destino (o endereço IP ou domínio que será testado).
+   * **-U**: Especifica o arquivo de texto contendo a lista de nomes de usuários (wordlist).
+   * **-P**: Especifica o arquivo de texto contendo a lista de senhas (wordlist).
+   * **-M**: Define o módulo ou serviço de rede que será alvo do teste (por exemplo: ftp, ssh, http, smb, entre outros).
+   * **-t**: Define o número de threads paralelas (tarefas simultâneas) executadas ao mesmo tempo para acelerar o processo.
 
 <img width="1287" height="373" alt="image" src="https://github.com/user-attachments/assets/c1cfb569-3382-4bf6-ae9f-12fac20580ed" />
 
