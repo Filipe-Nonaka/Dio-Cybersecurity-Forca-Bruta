@@ -51,7 +51,7 @@ Explicação do comando parâmetro a parâmetro:
 <img width="530" height="170" alt="image" src="https://github.com/user-attachments/assets/f506eedb-024f-45b9-82e3-f2e3cc899490" />
 
 ---
-O ataque em força bruta em FTP (File Transfer Protocol) iniciou-se com um comando de scan com a ferramenta ```Nmap``` para encontrar as portas abertas e analisar se a porta FTP está disponível. 
+O ataque de brute force em FTP (File Transfer Protocol) iniciou-se com um comando de scan com a ferramenta ```Nmap``` para encontrar as portas abertas e analisar se a porta FTP está disponível. 
 
 Foi utilizado o Nmap para realizar a análise, através do seguinte comando:
 
@@ -130,9 +130,7 @@ Assim que o comando for executado, o servidor normalmente responderá solicitand
 
 <img width="430" height="237" alt="image" src="https://github.com/user-attachments/assets/aeaab5e7-1561-46c4-897f-71c1e7f17540" />
 
+---
 
+### 3.2 Ataque Web
 
-
-*   **Comando utilizado:**
-```bash
-medusa -h 192.168.56.y -u msfadmin -P /usr/share/wordlists/rockyou.txt -M ftp
