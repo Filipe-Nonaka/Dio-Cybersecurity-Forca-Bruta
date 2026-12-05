@@ -134,7 +134,7 @@ Assim que o comando for executado, o servidor normalmente responderá solicitand
 
 ---
 
-### 3.2 Ataque Web
+### 3.2 Autenticação e Força Bruta em Aplicação Web (DVWA)
 **Ataque Web:** Consiste na exploração de vulnerabilidades presentes em aplicações web, como falhas de autenticação, configurações inadequadas e validação insuficiente de dados. Seu objetivo pode envolver o acesso não autorizado, comprometimento de informações e exploração de funcionalidades da aplicação, colocando em risco a confidencialidade, a integridade e a disponibilidade dos dados.
 
 O teste de segurança será realizado na aplicação **DVWA** (Damn Vulnerable Web Application), um ambiente web intencionalmente vulnerável, desenvolvido para fins educacionais e de prática em testes de segurança. Inicialmente, foi aberto o navegador web e inserido o seguinte endereço para acessar a aplicação:
@@ -174,7 +174,9 @@ O comando retornou `[80][http-post-form] host: 192.168.56.103   login: admin   p
 Após descobrir apenas submetendo as credenciais encontradas conseguimos adentrar ao web site.
 
 ---
-### 3.3 Ataque SMB
+### 3.3 Password Spraying em SMB
 **Ataque SMB (Server Message Block):** Consiste na exploração de vulnerabilidades ou falhas de configuração no protocolo SMB, responsável pelo compartilhamento de arquivos, impressoras e recursos em redes. Seu objetivo pode envolver a obtenção de acesso não autorizado, comprometimento de credenciais e exploração de recursos compartilhados, representando riscos à integridade, à confidencialidade e à disponibilidade das informações.
 
 
+---
+## 4. Medidas de prevenção e Mitigação
