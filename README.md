@@ -133,4 +133,16 @@ Assim que o comando for executado, o servidor normalmente responderá solicitand
 ---
 
 ### 3.2 Ataque Web
+O ataque web será ao **DVWA** (Damn Vulnerable Web Application) para iniciar foi aberto o navegador web e digitado o seguinte endereço:
+
+   * ```192.168.56.103/dvwa/login.php```
+
+<img width="1274" height="822" alt="image" src="https://github.com/user-attachments/assets/90dc1347-d3cd-4225-b39f-56ada56aff20" />
+
+---
+Após a entrada ao site. Com o painel de Ferramentas do Desenvolvedor (**F12**) e a aba **Network** previamente abertos, submeta credenciais inválidas na interface de autenticação. Em seguida, selecione a requisição HTTP correspondente (geralmente do tipo **POST**) para inspecionar os parâmetros esperados pelo *back-end* e verificar o retorno da resposta de erro (`Login failed`) no própio site.
+
+<img width="1279" height="824" alt="image" src="https://github.com/user-attachments/assets/6e1fa44c-5ca8-4bb2-852f-0f0c282ea281" />
+
+---
 
