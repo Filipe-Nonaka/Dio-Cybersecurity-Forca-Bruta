@@ -39,7 +39,9 @@ O laboratório foi configurado no **VirtualBox** utilizando uma rede interna (*H
 ## 3. Simulação de Ataques 
 
 ### 3.1 Brute Force em FTP
-Primeiramente foi realizado um comando para verificar a conexão entre as máquinas virtuais no Host-Only por intermédio do comando:
+**Brute Force em FTP:** Consiste na realização de tentativas sistemáticas de autenticação no serviço FTP (File Transfer Protocol), utilizando diferentes combinações de nomes de usuários e senhas. Seu objetivo é identificar credenciais válidas que possibilitem o acesso não autorizado ao servidor e aos arquivos compartilhados, comprometendo a segurança e a confidencialidade das informações.
+
+Inicialmente, foi realizada a verificação da conectividade entre as máquinas virtuais por meio da rede Host-Only, utilizando um comando de teste de comunicação. Essa etapa teve como objetivo confirmar a comunicação entre os dispositivos antes de iniciar os testes de autenticação no serviço FTP.
 
 ```ping -c 3 192.168.56.103```
 
@@ -133,7 +135,9 @@ Assim que o comando for executado, o servidor normalmente responderá solicitand
 ---
 
 ### 3.2 Ataque Web
-O ataque web será ao **DVWA** (Damn Vulnerable Web Application) para iniciar foi aberto o navegador web e digitado o seguinte endereço:
+**Ataque Web:** Consiste na exploração de vulnerabilidades presentes em aplicações web, como falhas de autenticação, configurações inadequadas e validação insuficiente de dados. Seu objetivo pode envolver o acesso não autorizado, comprometimento de informações e exploração de funcionalidades da aplicação, colocando em risco a confidencialidade, a integridade e a disponibilidade dos dados.
+
+O teste de segurança será realizado na aplicação **DVWA** (Damn Vulnerable Web Application), um ambiente web intencionalmente vulnerável, desenvolvido para fins educacionais e de prática em testes de segurança. Inicialmente, foi aberto o navegador web e inserido o seguinte endereço para acessar a aplicação:
 
    * ```192.168.56.103/dvwa/login.php```
 
@@ -145,4 +149,32 @@ Após a entrada ao site. Com o painel de Ferramentas do Desenvolvedor (**F12**) 
 <img width="1279" height="824" alt="image" src="https://github.com/user-attachments/assets/6e1fa44c-5ca8-4bb2-852f-0f0c282ea281" />
 
 ---
+Agora com as informações coletadas utilizaremos a ferramenta `hydra` para fazer o ataque de brute force.
+
+O comando para o exploit é:
+
+`hydra -L user.txt -P pass.txt 192.168.56.103 http-post-form "/dvwa/login.php:username=^USER^&password=^PASS^&Login=Login:Login failed"`
+
+<img width="1541" height="190" alt="image" src="https://github.com/user-attachments/assets/f348a26e-d6a6-4538-8114-48dc22403dc3" />
+
+**Explicação do comando parâmetro por parâmetro:**
+
+   * **hydra**: Ferramenta de auditoria de segurança utilizada para testar mecanismos de autenticação em diferentes serviços e protocolos de rede.
+   * **-L**: Especifica o arquivo de texto contendo a lista de nomes de usuários (*usernames*) que serão utilizados na análise.
+   * **-P**: Especifica o arquivo de texto contendo a lista de senhas (*passwords*) utilizadas durante os testes de autenticação.
+   * **192.168.56.103**: Define o endereço IP do host de destino, ou seja, o equipamento no qual a aplicação está hospedada.
+   * **http-post-form**: Define o módulo de autenticação HTTP POST, utilizado para analisar formulários de login em aplicações web.
+   * **/dvwa/login.php**: Especifica o caminho do endpoint responsável pelo processamento das requisições de autenticação na aplicação DVWA.
+   * **username=^USER^**: Identifica o campo destinado ao nome de usuário. O marcador `^USER^` representa o valor proveniente da lista de usuários.
+   * **password=^PASS^**: Identifica o campo destinado à senha. O marcador `^PASS^` representa o valor proveniente da lista de senhas.
+   * **Login=Login**: Representa o parâmetro associado ao botão de envio do formulário de autenticação.
+   * **Login failed**: Define uma cadeia de caracteres utilizada como indicador de falha na autenticação, permitindo identificar respostas que contenham essa mensagem.
+
+O comando retornou `[80][http-post-form] host: 192.168.56.103   login: admin   password: password` demontrando perfeitamente a porta 80 HTTP, o módulo de autentificação, o host e por final o usuário e sua respectiva senha!
+Após descobrir apenas submetendo as credenciais encontradas conseguimos adentrar ao web site.
+
+---
+### 3.3 Ataque SMB
+**Ataque SMB (Server Message Block):** Consiste na exploração de vulnerabilidades ou falhas de configuração no protocolo SMB, responsável pelo compartilhamento de arquivos, impressoras e recursos em redes. Seu objetivo pode envolver a obtenção de acesso não autorizado, comprometimento de credenciais e exploração de recursos compartilhados, representando riscos à integridade, à confidencialidade e à disponibilidade das informações.
+
 
