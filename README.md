@@ -177,6 +177,31 @@ Após descobrir apenas submetendo as credenciais encontradas conseguimos adentra
 ### 3.3 Password Spraying em SMB
 **Ataque SMB (Server Message Block):** Consiste na exploração de vulnerabilidades ou falhas de configuração no protocolo SMB, responsável pelo compartilhamento de arquivos, impressoras e recursos em redes. Seu objetivo pode envolver a obtenção de acesso não autorizado, comprometimento de credenciais e exploração de recursos compartilhados, representando riscos à integridade, à confidencialidade e à disponibilidade das informações.
 
+---
+
+## **4. Medidas de Prevenção e Mitigação**
+
+As simulações realizadas demonstraram como mecanismos de autenticação vulneráveis podem permitir acessos não autorizados a serviços e aplicações. Para reduzir esses riscos, é fundamental implementar medidas de segurança que dificultem ataques de força bruta e *password spraying*, além de fortalecer o controle de acesso aos recursos da rede.
+
+**Principais medidas de prevenção e mitigação:**
+
+   * **Políticas de senhas fortes:** Estabelecer requisitos para criação de senhas, priorizando combinações complexas, extensas e difíceis de adivinhar, evitando credenciais previsíveis ou padrões comuns.
+   * **Autenticação multifator (MFA):** Implementar uma camada adicional de autenticação, exigindo uma segunda forma de verificação além da senha, dificultando acessos indevidos mesmo quando as credenciais são comprometidas.
+   * **Limitação de tentativas de login:** Configurar mecanismos de bloqueio temporário ou restrição de tentativas consecutivas de autenticação, reduzindo a eficácia de ataques de força bruta.
+   * **Monitoramento e registro de atividades:** Manter logs de autenticação e monitorar tentativas consecutivas de acesso malsucedidas, permitindo identificar comportamentos suspeitos e possíveis ataques.
+   * **Restrição de acesso aos serviços:** Limitar o acesso aos serviços FTP e SMB somente aos dispositivos e usuários autorizados, utilizando regras de firewall e segmentação de rede.
+   * **Utilização de protocolos seguros:** Priorizar protocolos com criptografia, como SFTP em substituição ao FTP tradicional, protegendo as credenciais e os dados transmitidos durante a comunicação.
+   * **Proteção do serviço SMB:** Desabilitar versões inseguras do protocolo SMB, restringir o compartilhamento de arquivos e impressoras e aplicar permissões adequadas aos usuários.
+   * **Atualizações e correções de segurança:** Manter sistemas operacionais, aplicações web e serviços de rede atualizados, corrigindo vulnerabilidades conhecidas que possam ser exploradas por invasores.
+
+A aplicação dessas medidas contribui para reduzir a superfície de ataque, dificultar tentativas de autenticação indevidas e proteger os recursos e informações presentes na infraestrutura.
 
 ---
-## 4. Medidas de prevenção e Mitigação
+
+## **5. Conclusão e Aprendizados**
+
+O desenvolvimento deste laboratório possibilitou compreender, na prática, como ataques de força bruta e *password spraying* podem comprometer mecanismos de autenticação em diferentes serviços e aplicações. Por meio da utilização de ferramentas como Nmap, Medusa, Hydra e Enum4linux, foi possível explorar conceitos de reconhecimento, enumeração de usuários e análise de mecanismos de autenticação.
+
+As atividades realizadas demonstraram a importância de manter políticas de senhas adequadas, restringir o acesso aos serviços de rede e implementar mecanismos de monitoramento e proteção contra tentativas sucessivas de login. Também foi possível compreender como credenciais fracas ou configurações inadequadas podem representar riscos significativos à segurança de uma infraestrutura.
+
+Conclui-se que a realização de testes de intrusão em ambientes controlados é fundamental para identificar vulnerabilidades, compreender possíveis métodos de exploração e desenvolver estratégias de prevenção e mitigação. Dessa forma, o laboratório contribuiu para consolidar os conhecimentos teóricos e práticos relacionados à segurança da informação, reforçando a importância de uma postura preventiva na proteção de sistemas e redes.
