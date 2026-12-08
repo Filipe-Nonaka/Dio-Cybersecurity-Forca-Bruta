@@ -177,6 +177,38 @@ Após descobrir apenas submetendo as credenciais encontradas conseguimos adentra
 ### 3.3 Password Spraying em SMB
 **Ataque SMB (Server Message Block):** Consiste na exploração de vulnerabilidades ou falhas de configuração no protocolo SMB, responsável pelo compartilhamento de arquivos, impressoras e recursos em redes. Seu objetivo pode envolver a obtenção de acesso não autorizado, comprometimento de credenciais e exploração de recursos compartilhados, representando riscos à integridade, à confidencialidade e à disponibilidade das informações.
 
+Como etapa inaugural do procedimento, realiza-se o mapeamento dos usuários presentes no sistema-alvo por meio da execução do comando `enum4linux -a 192.168.56.103 | tee enum4linux_output.txt`
+
+Considerando a extensão das informações retornadas pela ferramenta, emprega-se o comando `less enum4linux_output.txt` , possibilitando uma visualização mais organizada do conteúdo e facilitando a identificação da seção correspondente aos usuários enumerados.
+
+<img width="335" height="584" alt="image" src="https://github.com/user-attachments/assets/c9968edd-58f9-4683-b44b-d91bba9f9c76" />
+
+Após a identificação dos usuários, foram selecionadas as contas **user**, **msfadmin** e **service**, as quais serão utilizadas como referência para a elaboração de uma **wordlist** de usuários. Para sua criação, emprega-se o comando `echo -e "user\nmsfadmin\nservice"`, responsável por registrar cada identificador em uma linha distinta, estruturando a lista para utilização nas etapas subsequentes.
+
+<img width="441" height="52" alt="image" src="https://github.com/user-attachments/assets/b70a0503-2b98-4472-8aee-9a6bd3209b41" />
+
+Na sequência, procede-se à elaboração da *wordlist* de senhas destinada à etapa de *Password Spraying*, reunindo as credenciais previamente selecionadas: **password**, **123456**, **Welcome123** e **msfadmin**. Para sua estruturação, utiliza-se o comando `echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt`, responsável por organizar cada entrada individualmente, dispondo-as em linhas distintas.
+
+**Explicação do comando parâmetro por parâmetro:**
+
+   * **echo**: Comando do sistema operacional responsável por exibir o conteúdo textual informado no terminal.
+   * **-e**: Habilita a interpretação de sequências de escape presentes na cadeia de caracteres, permitindo a utilização de caracteres especiais.
+   * **"password\n123456\nWelcome123\nmsfadmin"**: Define o conjunto de valores que comporão a *wordlist*, delimitando cada entrada por meio de quebras de linha.
+   * **\n**: Sequência de escape que representa uma quebra de linha (*newline*), fazendo com que cada senha seja posicionada individualmente.
+   * **password, 123456, Welcome123 e msfadmin**: Representam as senhas previamente selecionadas para compor a lista de verificação.
+   * **>**: Operador de redirecionamento de saída, responsável por direcionar o conteúdo gerado para um arquivo, criando-o ou sobrescrevendo seu conteúdo caso já exista.
+   * **senhas_spray.txt**: Nome do arquivo de texto utilizado para armazenar a lista de senhas (*wordlist*) que será utilizada no cenário de *Password Spraying*.
+
+<img width="609" height="52" alt="image" src="https://github.com/user-attachments/assets/b54e008c-aa05-48be-a8b0-823688c2a314" />
+
+---
+Em seguida, será realizada a etapa de teste de autenticação no serviço SMB (Server Message Block), utilizando a ferramenta Medusa para simular tentativas de acesso por meio de credenciais previamente identificadas. 
+O comando utilizado foi:
+   medusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T5 50`
+
+
+
+
 ---
 
 ## **4. Medidas de Prevenção e Mitigação**
