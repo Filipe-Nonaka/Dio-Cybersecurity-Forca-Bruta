@@ -238,6 +238,24 @@ Após a execução do comando, a ferramenta Medusa retornou uma mensagem de suce
 
 `2026-12-07 19:29:17 ACCOUNT FOUND: [smbnt] Host: 192.168.56.103 User: msfadmin Password: msfadmin [SUCCESS (ADMIN$ - Access Allowed)]`
 
+Após a identificação das credenciais válidas, será realizada a consulta aos compartilhamentos disponibilizados pelo serviço SMB, utilizando o usuário **msfadmin** e sua respectiva senha. Para isso, foi utilizado o cliente `smbclient` por meio do seguinte comando:
+   `smbclient -L //192.168.56.103 -U msfadmin`
+
+**Explicação do comando parâmetro por parâmetro:**
+
+   * **smbclient**: Ferramenta de linha de comando utilizada para estabelecer comunicação com servidores SMB e interagir com compartilhamentos de arquivos em rede.
+   * **-L**: Parâmetro responsável por solicitar a listagem dos compartilhamentos disponíveis no servidor SMB.
+   * **//192.168.56.103**: Define o endereço IP do servidor de destino que será consultado.
+   * **-U**: Especifica o usuário que será utilizado para realizar a autenticação no servidor.
+   * **msfadmin**: Nome da conta de usuário utilizada para autenticar a solicitação. A respectiva senha será solicitada durante a execução do comando.
+
+<img width="387" height="67" alt="image" src="https://github.com/user-attachments/assets/4a95991f-2ff6-4c9c-a63a-ef3bd707cca8" />
+
+Resultado encontrado:
+
+<img width="806" height="338" alt="image" src="https://github.com/user-attachments/assets/36d13570-8a9b-415c-a400-999be3e73962" />
+
+Com a execução do comando, foi possível autenticar-se no servidor SMB utilizando as credenciais identificadas e consultar os compartilhamentos disponibilizados pelo sistema, concluindo a etapa de enumeração e verificação de acesso ao serviço.
 
 ---
 
