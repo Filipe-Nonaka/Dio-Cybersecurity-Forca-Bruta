@@ -32,9 +32,8 @@ O laboratório foi configurado no VirtualBox utilizando uma rede do tipo Host-On
     *   `Nmap` (Descoberta de hosts e enumeração de serviços na rede).
     *   `DVWA` (Damn Vulnerable Web Application - ambiente controlado para testes web).
     *   `Hydra` (Automação de força bruta focada em formulários e requisições web, utilizado no cenário do DVWA).
-    * `Enum4linux` (Enumeração de informações de sistemas e serviços SMB.)
-    * `smbclient` (Cliente de linha de comando para consultar e interagir com compartilhamentos SMB.)
-
+    *   `Enum4linux` (Enumeração de informações de sistemas e serviços SMB.)
+    *   `smbclient`  (Cliente de linha de comando para consultar e interagir com compartilhamentos SMB.) 
 ---
 
 ## 3. Simulação de Ataques 
@@ -74,10 +73,10 @@ Detalhamento do comando:
 <img width="1100" height="315" alt="image" src="https://github.com/user-attachments/assets/0a37e0ea-c286-487f-9eba-e3f42d31bc0a" />
 
 ---
-Depois da descoberta de que a porta 21 FTP está disponível iremos realizar um ataque de brute force com a ferramenta ```Medusa```.
+Depois da descoberta de que a porta 21 do FTP está disponível, iremos realizar um ataque de brute force com a ferramenta ```Medusa```.
 Iniciamos criando dois arquivos ```.txt``` que serão as wordlists para o exploit. 
 
-O comando utlizado para a criação das wordlists foram os seguintes:
+Os comandos utilizados para a criação das wordlists foram os seguintes:
 
 <img width="652" height="126" alt="image" src="https://github.com/user-attachments/assets/892b9244-9d7c-4d24-83a4-2f49b6e1a5e5" />
 
@@ -105,7 +104,7 @@ Resultado gerado dentro do arquivo **pass.txt**:
 <img width="648" height="213" alt="image" src="https://github.com/user-attachments/assets/a29759ba-4370-4144-8dfe-1e0de007c1dd" />
 
 ---
-Agora com a ferramenta medusa se descobrirá o usuário e sua senha. O comando utilizado foi o seguinte:
+Agora, com a ferramenta Medusa, será possível descobrir o usuário e sua senha. O comando utilizado foi o seguinte:
 
 ```medusa -h 192.168.56.103 -U user.txt -P pass.txt -M ftp -t 5```
 
@@ -119,10 +118,10 @@ Explicação do comando parâmetro por parâmetro:
 
 <img width="1287" height="373" alt="image" src="https://github.com/user-attachments/assets/c1cfb569-3382-4bf6-ae9f-12fac20580ed" />
 
-O retorno ```2026-12-03 18:42:34 ACCOUNT FOUND: [ftp] Host: 192.168.56.103 User: msfadmin Password: msfadmin [SUCCESS]``` demonstra o usuário e a sua respectiva senha corretamente. 
+O retorno ```2026-12-03 18:42:34 ACCOUNT FOUND: [ftp] Host: 192.168.56.103 User: msfadmin Password: msfadmin [SUCCESS]``` demonstra corretamente o usuário e sua respectiva senha. 
 
 
-Após a descoberta da porta 21 FTP (`vsftpd 2.3.4`) e o ataque de brute force para encotrar o usuário **msfadmin** e sua senha **msfadmin** foi realizado o comando que inicia a conexão de rede usando o FTP (File Transfer Protocol) o comando utilizado foi: 
+Após a descoberta da porta 21 do FTP (`vsftpd 2.3.4`) e a realização do ataque de brute force para encontrar o usuário **msfadmin** e sua senha **msfadmin**, foi executado o comando para iniciar a conexão de rede usando o FTP (File Transfer Protocol). O comando utilizado foi: 
 
 ```ftp 192.168.56.103```
 
@@ -145,12 +144,12 @@ O teste de segurança será realizado na aplicação **DVWA** (Damn Vulnerable W
 <img width="1274" height="822" alt="image" src="https://github.com/user-attachments/assets/90dc1347-d3cd-4225-b39f-56ada56aff20" />
 
 ---
-Após a entrada ao site. Com o painel de Ferramentas do Desenvolvedor (**F12**) e a aba **Network** previamente abertos, submeta credenciais inválidas na interface de autenticação. Em seguida, selecione a requisição HTTP correspondente (geralmente do tipo **POST**) para inspecionar os parâmetros esperados pelo *back-end* e verificar o retorno da resposta de erro (`Login failed`) no própio site.
+Após entrar no site, com o painel de Ferramentas do Desenvolvedor (**F12**) e a aba **Network** previamente abertos, submeta credenciais inválidas na interface de autenticação. Em seguida, selecione a requisição HTTP correspondente (geralmente do tipo **POST**) para inspecionar os parâmetros esperados pelo *back-end* e verificar o retorno da resposta de erro (`Login failed`) no próprio site.
 
 <img width="1279" height="824" alt="image" src="https://github.com/user-attachments/assets/6e1fa44c-5ca8-4bb2-852f-0f0c282ea281" />
 
 ---
-Agora com as informações coletadas utilizaremos a ferramenta `hydra` para fazer o ataque de brute force.
+Agora, com as informações coletadas, utilizaremos a ferramenta `hydra` para fazer o ataque de brute force.
 
 O comando para o exploit é:
 
@@ -171,20 +170,20 @@ O comando para o exploit é:
    * **Login=Login**: Representa o parâmetro associado ao botão de envio do formulário de autenticação.
    * **Login failed**: Define uma cadeia de caracteres utilizada como indicador de falha na autenticação, permitindo identificar respostas que contenham essa mensagem.
 
-O comando retornou `[80][http-post-form] host: 192.168.56.103   login: admin   password: password` demontrando perfeitamente a porta 80 HTTP, o módulo de autentificação, o host e por final o usuário e sua respectiva senha!
-Após descobrir apenas submetendo as credenciais encontradas conseguimos adentrar ao web site.
+O comando retornou `[80][http-post-form] host: 192.168.56.103   login: admin   password: password`, demonstrando perfeitamente a porta 80 HTTP, o módulo de autentificação, o host e, por fim, o usuário e sua respectiva senha!
+Após descobrir as credenciais, conseguimos acessar o website apenas submetendo-as.
 
 ---
 ### 3.3 Password Spraying em SMB
 **Ataque SMB (Server Message Block):** Consiste na exploração de vulnerabilidades ou falhas de configuração no protocolo SMB, responsável pelo compartilhamento de arquivos, impressoras e recursos em redes. Seu objetivo pode envolver a obtenção de acesso não autorizado, comprometimento de credenciais e exploração de recursos compartilhados, representando riscos à integridade, à confidencialidade e à disponibilidade das informações.
 
-Como etapa inaugural do procedimento, realiza-se o mapeamento dos usuários presentes no sistema-alvo por meio da execução do comando `enum4linux -a 192.168.56.103 | tee enum4linux_output.txt`
+Como etapa inaugural do procedimento, realiza-se o mapeamento dos usuários presentes no sistema-alvo por meio da execução do comando `enum4linux -a 192.168.56.103 | tee enum4linux_output.txt`.
 
-Considerando a extensão das informações retornadas pela ferramenta, emprega-se o comando `less enum4linux_output.txt` , possibilitando uma visualização mais organizada do conteúdo e facilitando a identificação da seção correspondente aos usuários enumerados.
+Considerando a extensão das informações retornadas pela ferramenta, emprega-se o comando `less enum4linux_output.txt`, possibilitando uma visualização mais organizada do conteúdo e facilitando a identificação da seção correspondente aos usuários enumerados.
 
 <img width="335" height="584" alt="image" src="https://github.com/user-attachments/assets/c9968edd-58f9-4683-b44b-d91bba9f9c76" />
 
-Após a identificação dos usuários, foram selecionadas as contas **user**, **msfadmin** e **service**, as quais serão utilizadas como referência para a elaboração de uma **wordlist** de usuários. Para sua criação, emprega-se o comando `echo -e "user\nmsfadmin\nservice" > smb_users.txt"`, responsável por registrar cada identificador em uma linha distinta, estruturando a lista para utilização nas etapas subsequentes.
+Após a identificação dos usuários, foram selecionadas as contas **user**, **msfadmin** e **service**, as quais foram utilizadas como referência para a elaboração de uma **wordlist** de usuários. Para sua criação, emprega-se o comando `echo -e "user\nmsfadmin\nservice"`, responsável por registrar cada identificador em uma linha distinta, estruturando a lista para utilização nas etapas subsequentes.
 
 
 **Explicação do comando parâmetro por parâmetro:**
@@ -198,7 +197,7 @@ Após a identificação dos usuários, foram selecionadas as contas **user**, **
 
 ---
 
-Na sequência, procede-se à elaboração da *wordlist* de senhas destinada à etapa de *Password Spraying*, reunindo as credenciais previamente selecionadas: **password**, **123456**, **Welcome123** e **msfadmin**. Para sua estruturação, utiliza-se o comando `echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt`, responsável por organizar cada entrada individualmente, dispondo-as em linhas distintas.
+Na sequência, procedeu-se à elaboração da *wordlist* de senhas destinada à etapa de *Password Spraying*, reunindo as credenciais previamente selecionadas: **password**, **123456**, **Welcome123** e **msfadmin**. Para sua estruturação, foi utilizado o comando `echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt`, responsável por organizar cada entrada individualmente, dispondo-as em linhas distintas.
 
 
 **Explicação do comando parâmetro por parâmetro:**
@@ -214,7 +213,7 @@ Na sequência, procede-se à elaboração da *wordlist* de senhas destinada à e
 <img width="609" height="52" alt="image" src="https://github.com/user-attachments/assets/b54e008c-aa05-48be-a8b0-823688c2a314" />
 
 ---
-Em seguida, será realizada a etapa de teste de autenticação no serviço SMB (Server Message Block), utilizando a ferramenta Medusa para simular tentativas de acesso por meio de credenciais previamente identificadas. 
+Em seguida, foi realizada a etapa de teste de autenticação no serviço SMB (Server Message Block), utilizando a ferramenta Medusa para simular tentativas de acesso por meio de credenciais previamente identificadas. 
 
 O comando utilizado foi:
 
@@ -239,7 +238,7 @@ Após a execução do comando, a ferramenta Medusa retornou uma mensagem de suce
 
 `2026-12-07 19:29:17 ACCOUNT FOUND: [smbnt] Host: 192.168.56.103 User: msfadmin Password: msfadmin [SUCCESS (ADMIN$ - Access Allowed)]`
 
-Após a identificação das credenciais válidas, será realizada a consulta aos compartilhamentos disponibilizados pelo serviço SMB, utilizando o usuário **msfadmin** e sua respectiva senha. Para isso, foi utilizado o cliente `smbclient` por meio do seguinte comando:
+Após a identificação das credenciais válidas, foi realizada a consulta aos compartilhamentos disponibilizados pelo serviço SMB, utilizando o usuário **msfadmin** e sua respectiva senha. Para isso, foi utilizado o cliente `smbclient` por meio do seguinte comando:
    `smbclient -L //192.168.56.103 -U msfadmin`
 
 **Explicação do comando parâmetro por parâmetro:**
@@ -266,7 +265,7 @@ As simulações realizadas demonstraram como mecanismos de autenticação vulner
 
 **Principais medidas de prevenção e mitigação:**
 
-   * **Políticas de senhas fortes:** Estabelecer requisitos para criação de senhas, priorizando combinações complexas, extensas e difíceis de adivinhar, evitando credenciais previsíveis ou padrões comuns.
+   * **Políticas de senhas fortes:** Estabelecer requisitos para a criação de senhas, priorizando combinações complexas, extensas e difíceis de adivinhar, evitando credenciais previsíveis ou padrões comuns.
    * **Autenticação multifator (MFA):** Implementar uma camada adicional de autenticação, exigindo uma segunda forma de verificação além da senha, dificultando acessos indevidos mesmo quando as credenciais são comprometidas.
    * **Limitação de tentativas de login:** Configurar mecanismos de bloqueio temporário ou restrição de tentativas consecutivas de autenticação, reduzindo a eficácia de ataques de força bruta.
    * **Monitoramento e registro de atividades:** Manter logs de autenticação e monitorar tentativas consecutivas de acesso malsucedidas, permitindo identificar comportamentos suspeitos e possíveis ataques.
