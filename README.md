@@ -23,7 +23,7 @@ O objetivo deste laboratório foi aplicar conceitos práticos de testes de intru
 ---
 
 ## 2. Arquitetura e Configuração do Ambiente
-O laboratório foi configurado no **VirtualBox** utilizando uma rede interna (*Host-Only*), garantindo total isolamento e segurança.
+O laboratório foi configurado no VirtualBox utilizando uma rede do tipo Host-Only (somente hospedeiro), permitindo a comunicação entre as máquinas virtuais e o computador hospedeiro, mantendo o ambiente isolado de redes externas.
 
 *   **Atacante:** Kali Linux (IP: `192.168.56.102`)
 *   **Alvo:** Metasploitable 2 (IP: `192.168.56.103`)
@@ -32,7 +32,8 @@ O laboratório foi configurado no **VirtualBox** utilizando uma rede interna (*H
     *   `Nmap` (Descoberta de hosts e enumeração de serviços na rede).
     *   `DVWA` (Damn Vulnerable Web Application - ambiente controlado para testes web).
     *   `Hydra` (Automação de força bruta focada em formulários e requisições web, utilizado no cenário do DVWA).
-
+    * `Enum4linux` (Enumeração de informações de sistemas e serviços SMB.)
+    * `smbclient` (Cliente de linha de comando para consultar e interagir com compartilhamentos SMB.)
 
 ---
 
@@ -183,7 +184,7 @@ Considerando a extensão das informações retornadas pela ferramenta, emprega-s
 
 <img width="335" height="584" alt="image" src="https://github.com/user-attachments/assets/c9968edd-58f9-4683-b44b-d91bba9f9c76" />
 
-Após a identificação dos usuários, foram selecionadas as contas **user**, **msfadmin** e **service**, as quais serão utilizadas como referência para a elaboração de uma **wordlist** de usuários. Para sua criação, emprega-se o comando `echo -e "user\nmsfadmin\nservice"`, responsável por registrar cada identificador em uma linha distinta, estruturando a lista para utilização nas etapas subsequentes.
+Após a identificação dos usuários, foram selecionadas as contas **user**, **msfadmin** e **service**, as quais serão utilizadas como referência para a elaboração de uma **wordlist** de usuários. Para sua criação, emprega-se o comando `echo -e "user\nmsfadmin\nservice" > smb_users.txt"`, responsável por registrar cada identificador em uma linha distinta, estruturando a lista para utilização nas etapas subsequentes.
 
 
 **Explicação do comando parâmetro por parâmetro:**
