@@ -185,9 +185,20 @@ Considerando a extensão das informações retornadas pela ferramenta, emprega-s
 
 Após a identificação dos usuários, foram selecionadas as contas **user**, **msfadmin** e **service**, as quais serão utilizadas como referência para a elaboração de uma **wordlist** de usuários. Para sua criação, emprega-se o comando `echo -e "user\nmsfadmin\nservice"`, responsável por registrar cada identificador em uma linha distinta, estruturando a lista para utilização nas etapas subsequentes.
 
+
+**Explicação do comando parâmetro por parâmetro:**
+
+   * **echo**: Utilitário de linha de comando utilizado para exibir ou gravar uma sequência de caracteres.
+   * **-e**: Habilita a interpretação de caracteres especiais, permitindo utilizar sequências como `\n` para representar quebras de linha.
+   * **"user\nmsfadmin\nservice"**: Sequência de nomes de usuários que será armazenada, sendo cada nome separado por uma quebra de linha (`\n`).
+   * **user, msfadmin e service**: Representam os nomes de usuários incluídos na lista (*wordlist*).
+
 <img width="441" height="52" alt="image" src="https://github.com/user-attachments/assets/b70a0503-2b98-4472-8aee-9a6bd3209b41" />
 
+---
+
 Na sequência, procede-se à elaboração da *wordlist* de senhas destinada à etapa de *Password Spraying*, reunindo as credenciais previamente selecionadas: **password**, **123456**, **Welcome123** e **msfadmin**. Para sua estruturação, utiliza-se o comando `echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt`, responsável por organizar cada entrada individualmente, dispondo-as em linhas distintas.
+
 
 **Explicação do comando parâmetro por parâmetro:**
 
@@ -203,10 +214,29 @@ Na sequência, procede-se à elaboração da *wordlist* de senhas destinada à e
 
 ---
 Em seguida, será realizada a etapa de teste de autenticação no serviço SMB (Server Message Block), utilizando a ferramenta Medusa para simular tentativas de acesso por meio de credenciais previamente identificadas. 
+
 O comando utilizado foi:
-   medusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T5 50`
+
+   `medusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50`
 
 
+**Explicação do comando parâmetro por parâmetro:**
+
+   * **medusa**: Ferramenta de auditoria de segurança utilizada para realizar testes automatizados de autenticação em diferentes serviços e protocolos de rede.
+   * **-h**: Define o host de destino, especificando o endereço IP ou domínio do equipamento que será analisado.
+   * **-U**: Especifica o arquivo de texto contendo a lista de nomes de usuários (*usernames*) utilizados nos testes de autenticação.
+   * **-P**: Especifica o arquivo de texto contendo a lista de senhas (*passwords*) que serão utilizadas nas tentativas de autenticação.
+   * **-M**: Define o módulo de autenticação correspondente ao serviço que será analisado.
+   * **smbnt**: Identifica o módulo utilizado pela Medusa para realizar testes de autenticação no serviço SMB/NTLM.
+   * **-t**: Define o número de tarefas paralelas executadas simultaneamente por host.
+   * **-T**: Define o número máximo de hosts que podem ser testados simultaneamente.
+
+<img width="1293" height="287" alt="image" src="https://github.com/user-attachments/assets/fac3deb0-3388-4a9d-9f92-275803aead1d" />
+
+---
+Após a execução do comando, a ferramenta Medusa retornou uma mensagem de sucesso (**ACCOUNT FOUND**), identificando uma combinação válida de credenciais para o serviço SMB. Dessa forma, foi possível identificar o usuário **msfadmin** e sua respectiva senha **msfadmin**, confirmando a autenticação bem-sucedida e a permissão de acesso ao compartilhamento administrativo `ADMIN$`.
+
+`2026-12-07 19:29:17 ACCOUNT FOUND: [smbnt] Host: 192.168.56.103 User: msfadmin Password: msfadmin [SUCCESS (ADMIN$ - Access Allowed)]`
 
 
 ---
